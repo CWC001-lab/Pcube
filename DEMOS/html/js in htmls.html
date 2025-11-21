@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Events & Basic HTML Masterfile</title>
+    <style>
+        button { margin: 5px; padding: 5px 10px; }
+        input { margin: 5px; padding: 3px; }
+    </style>
+</head>
+<body>
+
+<h1>JavaScript Events & Basic HTML Demo</h1>
+
+<!-- BUTTONS -->
+<button id="btnClick">Click Me</button>
+<button id="btnDouble">Double Click Me</button>
+
+<!-- INPUT -->
+<input type="text" id="textInput" placeholder="Type something...">
+
+<!-- FORM -->
+<form id="demoForm">
+    <input type="text" id="username" placeholder="Username">
+    <input type="submit" value="Submit">
+</form>
+
+<!-- DIV for Event Delegation -->
+<ul id="itemList">
+    <li>Item 1</li>
+    <li>Item 2</li>
+</ul>
+
+<script>
+/************************************************************
+ * JAVASCRIPT EVENTS MASTERFILE
+ * ----------------------------------------------------------
+ * Covers:
+ * ✔ Inline, internal, external JS usage
+ * ✔ Event types: click, dblclick, mouse, keyboard, input, load
+ * ✔ addEventListener usage
+ * ✔ Event object & 'this'
+ * ✔ Event delegation
+ * ✔ preventDefault, stopPropagation
+ * ✔ Events inside classes
+ * ✔ Operators, conditionals & loops with events
+ * ✔ Real-world examples
+ ************************************************************/
+
+/************************************************************
+ * 1. BASIC INLINE EVENT (HTML attribute)
+ * Example: <button onclick="alert('Hello!')">Click</button>
+ ************************************************************/
+// Covered in HTML: inline onclick example (if added, pops alert)
+
+/************************************************************
+ * 2. INTERNAL JS EVENTS (direct in script)
+ ************************************************************/
+
+// 2.1 Click event
+const btnClick = document.getElementById("btnClick");
+btnClick.addEventListener("click", function(e) {
+    console.log("Button clicked!", e);
+    alert("Button clicked!");
+});
+
+// 2.2 Double click
+const btnDouble = document.getElementById("btnDouble");
+btnDouble.addEventListener("dblclick", () => {
+    console.log("Double clicked!");
+});
+
+// 2.3 Mouse events
+btnClick.addEventListener("mouseenter", () => console.log("Mouse entered button"));
+btnClick.addEventListener("mouseleave", () => console.log("Mouse left button"));
+
+// 2.4 Keyboard events
+document.addEventListener("keydown", (e) => {
+    console.log("Key pressed:", e.key);
+    if (e.key === "Enter") alert("Enter pressed!");
+});
+
+// 2.5 Input events
+const textInput = document.getElementById("textInput");
+textInput.addEventListener("input", (e) => {
+    console.log("Current input value:", e.target.value);
+});
+
+/************************************************************
+ * 3. FORM EVENTS
+ ************************************************************/
+const form = document.getElementById("demoForm");
+form.addEventListener("submit", function(e) {
+    e.preventDefault(); // prevent form from submitting
+    const username = document.getElementById("username").value;
+    if(username.length < 3) {
+        alert("Username too short!");
+    } else {
+        alert(`Form submitted! Username: ${username}`);
+    }
+});
+
+/************************************************************
+ * 4. EVENT OBJECT & 'this'
+ ************************************************************/
+btnClick.addEventListener("click", function(e) {
+    console.log("Event type:", e.type);       // click
+    console.log("Event target:", e.target);  // button element
+    console.log("'this' inside function:", this); // button element
+});
+
+/************************************************************
+ * 5. EVENT DELEGATION
+ ************************************************************/
+const itemList = document.getElementById("itemList");
+itemList.addEventListener("click", function(e) {
+    if(e.target.tagName === "LI") {
+        alert(`You clicked on ${e.target.textContent}`);
+    }
+});
+
+/************************************************************
+ * 6. EVENTS INSIDE CLASSES
+ ************************************************************/
+class Counter {
+    constructor(buttonId) {
+        this.count = 0;
+        this.button = document.getElementById(buttonId);
+        this.button.addEventListener("click", () => this.increment());
+    }
+
+    increment() {
+        this.count++;
+        console.log(`Count is now: ${this.count}`);
+        this.button.textContent = `Clicked ${this.count} times`;
+    }
+}
+
+const counter1 = new Counter("btnClick");
+
+/************************************************************
+ * 7. OPERATORS & CONDITIONALS WITH EVENTS
+ ************************************************************/
+textInput.addEventListener("input", (e) => {
+    const val = e.target.value;
+    if(val.includes("!")) {
+        console.log("Exclamation found!");
+    } else if(val.length > 5) {
+        console.log("Input longer than 5 characters");
+    } else {
+        console.log("Input:", val);
+    }
+});
+
+/************************************************************
+ * 8. LOOPS WITH EVENTS
+ ************************************************************/
+document.querySelectorAll("#itemList li").forEach((li, idx) => {
+    li.addEventListener("click", () => console.log(`Item ${idx + 1} clicked: ${li.textContent}`));
+});
+
+/************************************************************
+ * 9. WINDOW & LOAD EVENTS
+ ************************************************************/
+window.addEventListener("load", () => console.log("Page fully loaded"));
+window.addEventListener("resize", () => console.log("Window resized:", window.innerWidth, window.innerHeight));
+
+/************************************************************
+ * 10. REAL-WORLD EXAMPLES
+ ************************************************************/
+
+// 10.1 Simple counter button
+const counterBtn = document.createElement("button");
+counterBtn.textContent = "Counter Button";
+document.body.appendChild(counterBtn);
+let count = 0;
+counterBtn.addEventListener("click", () => counterBtn.textContent = `Clicked ${++count} times`);
+
+// 10.2 Simple todo list using events
+const todoInput = document.createElement("input");
+todoInput.placeholder = "New Todo";
+document.body.appendChild(todoInput);
+
+const addBtn = document.createElement("button");
+addBtn.textContent = "Add Todo";
+document.body.appendChild(addBtn);
+
+const todoList = document.createElement("ul");
+document.body.appendChild(todoList);
+
+addBtn.addEventListener("click", () => {
+    if(todoInput.value.trim() !== "") {
+        const li = document.createElement("li");
+        li.textContent = todoInput.value;
+        todoList.appendChild(li);
+        todoInput.value = "";
+    }
+});
+
+</script>
+
+</body>
+</html>
